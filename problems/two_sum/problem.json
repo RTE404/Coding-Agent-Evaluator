@@ -1,0 +1,6 @@
+{
+  "name": "Two Sum",
+  "difficulty": "Easy",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(n)"
+}

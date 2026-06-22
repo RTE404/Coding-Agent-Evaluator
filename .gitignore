@@ -1,0 +1,7 @@
+# API Keys / Secrets
+.env
+
+# Python Caches
+__pycache__/
+*.pyc
+.ruff_cache/
