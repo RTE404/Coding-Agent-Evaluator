@@ -26,7 +26,7 @@ Agents are evaluated out of 100 points, weighted as follows:
    - Points are awarded proportionally to the percentage of test cases passed.
 2. **Optimality (25%)**
    - An LLM analyzes the agent's solution and estimates its time and space complexity.
-   - Compares the estimated Big-O against the target optimal complexity (e.g., $O(n)$) defined in the problem metadata. Slow algorithms (like $O(n^2)$ instead of $O(n)$) are heavily penalized.
+   - Compares the estimated Big-O against the target optimal complexity (e.g., O(n)) defined in the problem metadata. Slow algorithms (like O(n^2) instead of O(n)) are heavily penalized.
 3. **Runtime (10%)**
    - Physical execution speed of the code.
    - Calculated relative to the execution time of the trusted reference solution.
