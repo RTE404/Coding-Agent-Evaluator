@@ -1,8 +1,7 @@
 def solve(nums, target):
-    num_map = {}
+    seen = {}
     for i, num in enumerate(nums):
-        diff = target - num
-        if diff in num_map:
-            return sorted([num_map[diff], i])
-        num_map[num] = i
+        if target - num in seen:
+            return sorted([seen[target - num], i])
+        seen[num] = i
     return []

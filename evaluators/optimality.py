@@ -1,47 +1,137 @@
+"""
+Optimality evaluator — uses a Gemini LLM to estimate the time/space
+complexity of the agent's solution and compare it against the known optimal.
+
+Scoring
+───────
+  Perfectly matches optimal time + space         → 100
+  One complexity class worse (e.g. O(n log n) vs O(n)) → 70
+  Two classes worse (e.g. O(n²) vs O(n))               → 40
+  Extremely inefficient or wrong estimate               → 0–20
+
+Fallback
+────────
+  If the API key is missing or the call fails, returns a neutral score
+  of 50 with a note in the reasoning field.
+"""
+
+from __future__ import annotations
+
 import os
+import re
+
 import google.generativeai as genai
 
-# Setup API Key
-genai.configure(api_key=os.environ.get("GEMINI_API_KEY"))
+from config.settings import LLM_MODEL
+from core.models import OptimalityResult
+from utils.logger import logger
 
-def evaluate_optimality(agent_code, optimal_time, optimal_space):
+
+# Configure once at import time — safe because load_dotenv() is called before
+# any evaluator module is imported.
+_api_key = os.environ.get("GEMINI_API_KEY", "")
+if _api_key and _api_key != "your_api_key_here":
+    genai.configure(api_key=_api_key)
+
+_LLM_AVAILABLE = bool(_api_key and _api_key != "your_api_key_here")
+
+_PROMPT_TEMPLATE = """
+You are a code complexity analyser.
+
+Analyse the following Python function and estimate its time and space complexity.
+Then compare against the targets below.
+
+TARGET time complexity:  {optimal_time}
+TARGET space complexity: {optimal_space}
+
+Code:
+```python
+{code}
+```
+
+Scoring instructions:
+- If the code matches BOTH targets exactly → 100
+- If time is one class worse (e.g. O(n log n) vs O(n)) → 70
+- If time is two classes worse (e.g. O(n²) vs O(n)) → 40
+- If time is extremely inefficient (e.g. O(2^n) vs O(n)) → 10-20
+- Space mismatch alone deducts up to 10 points.
+
+Reply with EXACTLY this format (no extra text):
+SCORE: <integer 0-100>
+TIME: <detected time complexity>
+SPACE: <detected space complexity>
+REASON: <one concise sentence>
+""".strip()
+
+
+def evaluate_optimality(
+    agent_code_path: str,
+    optimal_time: str,
+    optimal_space: str,
+) -> OptimalityResult:
     """
-    Use Gemini LLM to estimate the time and space complexity of the code
-    and compare it against the optimal values.
-    Returns a score 0-100.
+    Evaluate the algorithmic optimality of the solution at ``agent_code_path``.
     """
-    if not os.environ.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY") == "your_api_key_here":
-        return 0.0 # Return 0 if API is not configured properly to fail safely during MVP test
+    try:
+        with open(agent_code_path, encoding="utf-8") as fh:
+            code = fh.read()
+    except OSError as exc:
+        logger.warning("Cannot read solution file for optimality: %s", exc)
+        return _fallback(reason=f"Cannot read file: {exc}")
+
+    if not _LLM_AVAILABLE:
+        return _fallback(reason="GEMINI_API_KEY not configured.")
 
     try:
-        model = genai.GenerativeModel('gemini-3.5-flash')
-        prompt = f"""
-        Analyze the following Python solution.
-        Target optimal time complexity: {optimal_time}
-        Target optimal space complexity: {optimal_space}
-        
-        Code:
-        ```python
-        {agent_code}
-        ```
-        
-        Estimate the time and space complexity of this code.
-        If it perfectly matches both targets, return 100.
-        If it is slightly worse (e.g., O(n log n) instead of O(n)), return 70.
-        If it is significantly worse (e.g., O(n^2) instead of O(n)), return 40.
-        If it is extremely inefficient, return 0.
-        
-        Output ONLY a number between 0 and 100 representing the optimality score.
-        """
+        model = genai.GenerativeModel(LLM_MODEL)
+        prompt = _PROMPT_TEMPLATE.format(
+            optimal_time=optimal_time,
+            optimal_space=optimal_space,
+            code=code,
+        )
         response = model.generate_content(prompt)
-        text = response.text.strip()
-        
-        # Try extracting a number
-        import re
-        match = re.search(r'\d+', text)
-        if match:
-            return float(match.group())
-        return 50.0 # Fallback
-    except Exception as e:
-        print(f"LLM Eval Error (Optimality): {e}")
-        return 0.0
+        return _parse_response(response.text)
+    except Exception as exc:
+        logger.warning("LLM optimality evaluation failed: %s", exc)
+        return _fallback(reason=f"LLM error: {exc}")
+
+
+# ─────────────────────────────────────────────────────────────
+# Helpers
+# ─────────────────────────────────────────────────────────────
+
+def _parse_response(text: str) -> OptimalityResult:
+    score = 50.0
+    time_c = "Unknown"
+    space_c = "Unknown"
+    reason = "Could not parse LLM response."
+
+    score_m = re.search(r"SCORE:\s*(\d+)", text)
+    time_m  = re.search(r"TIME:\s*(.+)", text)
+    space_m = re.search(r"SPACE:\s*(.+)", text)
+    reason_m = re.search(r"REASON:\s*(.+)", text)
+
+    if score_m:
+        score = float(min(100, max(0, int(score_m.group(1)))))
+    if time_m:
+        time_c = time_m.group(1).strip()
+    if space_m:
+        space_c = space_m.group(1).strip()
+    if reason_m:
+        reason = reason_m.group(1).strip()
+
+    return OptimalityResult(
+        score=score,
+        detected_time_complexity=time_c,
+        detected_space_complexity=space_c,
+        reasoning=reason,
+    )
+
+
+def _fallback(reason: str) -> OptimalityResult:
+    return OptimalityResult(
+        score=50.0,
+        detected_time_complexity="Unknown",
+        detected_space_complexity="Unknown",
+        reasoning=reason,
+    )

@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BenchmarkProblem",
+  "description": "Schema for problem.json in every benchmark problem directory.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "topic",
+    "subtopic",
+    "difficulty",
+    "tags",
+    "function_signature",
+    "optimal_time",
+    "optimal_space",
+    "weight",
+    "constraints",
+    "num_test_cases"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Globally unique snake_case identifier, e.g. 'two_sum'.",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable problem title, e.g. 'Two Sum'."
+    },
+    "topic": {
+      "type": "string",
+      "enum": [
+        "arrays",
+        "strings",
+        "hashing",
+        "trees",
+        "graphs",
+        "dynamic_programming",
+        "greedy",
+        "binary_search",
+        "backtracking",
+        "bit_manipulation"
+      ]
+    },
+    "subtopic": {
+      "type": "string",
+      "description": "Fine-grained category within the topic."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["Easy", "Medium", "Hard"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "function_signature": {
+      "type": "string",
+      "description": "Expected function signature, e.g. 'solve(nums: list[int], target: int) -> list[int]'."
+    },
+    "optimal_time": {
+      "type": "string",
+      "description": "Optimal time complexity, e.g. 'O(n)'."
+    },
+    "optimal_space": {
+      "type": "string",
+      "description": "Optimal space complexity, e.g. 'O(1)'."
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "description": "Relative weight of this problem in aggregate scoring."
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Problem-specific constraints used by the generator."
+    },
+    "num_test_cases": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 1000,
+      "description": "Number of test cases the generator should produce."
+    }
+  },
+  "additionalProperties": false
+}

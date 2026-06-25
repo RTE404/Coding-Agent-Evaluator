@@ -1,0 +1,14 @@
+{
+  "id": "first_unique_char",
+  "title": "First Unique Character in a String",
+  "topic": "hashing",
+  "subtopic": "frequency count",
+  "difficulty": "Easy",
+  "tags": ["hash-table", "string", "queue"],
+  "function_signature": "solve(s: str) -> int",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_len": 100000},
+  "num_test_cases": 100
+}

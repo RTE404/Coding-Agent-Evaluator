@@ -1,0 +1,14 @@
+{
+  "id": "max_depth",
+  "title": "Maximum Depth of Binary Tree",
+  "topic": "trees",
+  "subtopic": "depth",
+  "difficulty": "Easy",
+  "tags": ["tree", "depth-first-search", "breadth-first-search", "binary-tree"],
+  "function_signature": "solve(vals: list) -> int",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(n)",
+  "weight": 1.0,
+  "constraints": {"max_n": 10000},
+  "num_test_cases": 80
+}

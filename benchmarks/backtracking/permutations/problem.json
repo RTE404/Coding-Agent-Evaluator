@@ -1,0 +1,14 @@
+{
+  "id": "permutations",
+  "title": "Permutations",
+  "topic": "backtracking",
+  "subtopic": "enumeration",
+  "difficulty": "Medium",
+  "tags": ["array", "backtracking"],
+  "function_signature": "solve(nums: list[int]) -> list[list[int]]",
+  "optimal_time": "O(n! * n)",
+  "optimal_space": "O(n!)",
+  "weight": 1.5,
+  "constraints": {"max_n": 7},
+  "num_test_cases": 20
+}

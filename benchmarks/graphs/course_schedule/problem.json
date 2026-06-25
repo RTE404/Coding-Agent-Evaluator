@@ -1,0 +1,14 @@
+{
+  "id": "course_schedule",
+  "title": "Course Schedule",
+  "topic": "graphs",
+  "subtopic": "topological sort",
+  "difficulty": "Medium",
+  "tags": ["depth-first-search", "breadth-first-search", "graph", "topological-sort"],
+  "function_signature": "solve(num_courses: int, prerequisites: list[list[int]]) -> bool",
+  "optimal_time": "O(V+E)",
+  "optimal_space": "O(V+E)",
+  "weight": 1.5,
+  "constraints": {"max_courses": 2000, "max_prereqs": 5000},
+  "num_test_cases": 80
+}

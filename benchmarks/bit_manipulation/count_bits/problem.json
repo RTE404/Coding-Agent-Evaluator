@@ -1,0 +1,14 @@
+{
+  "id": "count_bits",
+  "title": "Counting Bits",
+  "topic": "bit_manipulation",
+  "subtopic": "DP + bits",
+  "difficulty": "Easy",
+  "tags": ["dynamic-programming", "bit-manipulation"],
+  "function_signature": "solve(n: int) -> list[int]",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(n)",
+  "weight": 1.0,
+  "constraints": {"max_n": 100000},
+  "num_test_cases": 100
+}

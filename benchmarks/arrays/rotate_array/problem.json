@@ -1,0 +1,14 @@
+{
+  "id": "rotate_array",
+  "title": "Rotate Array",
+  "topic": "arrays",
+  "subtopic": "in-place manipulation",
+  "difficulty": "Medium",
+  "tags": ["array", "two-pointers", "math"],
+  "function_signature": "solve(nums: list[int], k: int) -> list[int]",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 100000, "max_k": 100000},
+  "num_test_cases": 100
+}

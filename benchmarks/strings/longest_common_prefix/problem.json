@@ -1,0 +1,14 @@
+{
+  "id": "longest_common_prefix",
+  "title": "Longest Common Prefix",
+  "topic": "strings",
+  "subtopic": "vertical scanning",
+  "difficulty": "Easy",
+  "tags": ["string", "trie"],
+  "function_signature": "solve(strs: list[str]) -> str",
+  "optimal_time": "O(n*m)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 200, "max_len": 200},
+  "num_test_cases": 100
+}

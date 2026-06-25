@@ -1,0 +1,14 @@
+{
+  "id": "flood_fill",
+  "title": "Flood Fill",
+  "topic": "graphs",
+  "subtopic": "dfs/bfs",
+  "difficulty": "Easy",
+  "tags": ["array", "depth-first-search", "breadth-first-search", "matrix"],
+  "function_signature": "solve(image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]",
+  "optimal_time": "O(m*n)",
+  "optimal_space": "O(m*n)",
+  "weight": 1.0,
+  "constraints": {"max_m": 50, "max_n": 50, "max_color": 65535},
+  "num_test_cases": 80
+}

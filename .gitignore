@@ -5,3 +5,10 @@
 __pycache__/
 *.pyc
 .ruff_cache/
+
+# Outputs
+output/
+
+# Frontend dependencies
+node_modules/
+dashboard/node_modules/

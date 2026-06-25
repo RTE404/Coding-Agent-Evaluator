@@ -1,0 +1,14 @@
+{
+  "id": "longest_common_subsequence",
+  "title": "Longest Common Subsequence",
+  "topic": "dynamic_programming",
+  "subtopic": "2D DP",
+  "difficulty": "Medium",
+  "tags": ["string", "dynamic-programming"],
+  "function_signature": "solve(text1: str, text2: str) -> int",
+  "optimal_time": "O(m*n)",
+  "optimal_space": "O(m*n)",
+  "weight": 1.5,
+  "constraints": {"max_len": 1000},
+  "num_test_cases": 80
+}

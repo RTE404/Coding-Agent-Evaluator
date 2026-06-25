@@ -1,0 +1,14 @@
+{
+  "id": "number_of_1_bits",
+  "title": "Number of 1 Bits",
+  "topic": "bit_manipulation",
+  "subtopic": "bit counting",
+  "difficulty": "Easy",
+  "tags": ["divide-and-conquer", "bit-manipulation"],
+  "function_signature": "solve(n: int) -> int",
+  "optimal_time": "O(1)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 4294967295},
+  "num_test_cases": 100
+}

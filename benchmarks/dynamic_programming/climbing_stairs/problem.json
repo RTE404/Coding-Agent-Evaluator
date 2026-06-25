@@ -1,0 +1,14 @@
+{
+  "id": "climbing_stairs",
+  "title": "Climbing Stairs",
+  "topic": "dynamic_programming",
+  "subtopic": "fibonacci pattern",
+  "difficulty": "Easy",
+  "tags": ["math", "dynamic-programming", "memoization"],
+  "function_signature": "solve(n: int) -> int",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 45},
+  "num_test_cases": 45
+}

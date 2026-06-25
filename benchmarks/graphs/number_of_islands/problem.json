@@ -1,0 +1,14 @@
+{
+  "id": "number_of_islands",
+  "title": "Number of Islands",
+  "topic": "graphs",
+  "subtopic": "dfs/bfs",
+  "difficulty": "Medium",
+  "tags": ["array", "depth-first-search", "breadth-first-search", "union-find", "matrix"],
+  "function_signature": "solve(grid: list[list[str]]) -> int",
+  "optimal_time": "O(m*n)",
+  "optimal_space": "O(m*n)",
+  "weight": 1.5,
+  "constraints": {"max_m": 300, "max_n": 300},
+  "num_test_cases": 80
+}

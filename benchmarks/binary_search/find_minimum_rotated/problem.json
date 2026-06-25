@@ -1,0 +1,14 @@
+{
+  "id": "find_minimum_rotated",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "topic": "binary_search",
+  "subtopic": "modified binary search",
+  "difficulty": "Medium",
+  "tags": ["array", "binary-search"],
+  "function_signature": "solve(nums: list[int]) -> int",
+  "optimal_time": "O(log n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 5000},
+  "num_test_cases": 100
+}

@@ -1,0 +1,14 @@
+{
+  "id": "house_robber",
+  "title": "House Robber",
+  "topic": "dynamic_programming",
+  "subtopic": "linear DP",
+  "difficulty": "Medium",
+  "tags": ["array", "dynamic-programming"],
+  "function_signature": "solve(nums: list[int]) -> int",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 100, "max_val": 400},
+  "num_test_cases": 100
+}

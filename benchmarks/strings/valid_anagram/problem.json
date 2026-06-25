@@ -1,0 +1,14 @@
+{
+  "id": "valid_anagram",
+  "title": "Valid Anagram",
+  "topic": "strings",
+  "subtopic": "frequency count",
+  "difficulty": "Easy",
+  "tags": ["string", "hash-table", "sorting"],
+  "function_signature": "solve(s: str, t: str) -> bool",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_len": 50000},
+  "num_test_cases": 100
+}

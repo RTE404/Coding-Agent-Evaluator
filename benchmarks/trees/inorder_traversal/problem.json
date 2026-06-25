@@ -1,0 +1,14 @@
+{
+  "id": "inorder_traversal",
+  "title": "Binary Tree Inorder Traversal",
+  "topic": "trees",
+  "subtopic": "traversal",
+  "difficulty": "Easy",
+  "tags": ["tree", "depth-first-search", "binary-tree"],
+  "function_signature": "solve(vals: list) -> list[int]",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(n)",
+  "weight": 1.0,
+  "constraints": {"max_n": 100},
+  "num_test_cases": 80
+}

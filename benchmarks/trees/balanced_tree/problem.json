@@ -1,0 +1,14 @@
+{
+  "id": "balanced_tree",
+  "title": "Balanced Binary Tree",
+  "topic": "trees",
+  "subtopic": "height",
+  "difficulty": "Easy",
+  "tags": ["tree", "depth-first-search", "binary-tree"],
+  "function_signature": "solve(vals: list) -> bool",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(n)",
+  "weight": 1.0,
+  "constraints": {"max_n": 5000},
+  "num_test_cases": 80
+}

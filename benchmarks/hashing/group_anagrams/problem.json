@@ -1,0 +1,14 @@
+{
+  "id": "group_anagrams",
+  "title": "Group Anagrams",
+  "topic": "hashing",
+  "subtopic": "grouping",
+  "difficulty": "Medium",
+  "tags": ["array", "hash-table", "string", "sorting"],
+  "function_signature": "solve(strs: list[str]) -> list[list[str]]",
+  "optimal_time": "O(n*k)",
+  "optimal_space": "O(n*k)",
+  "weight": 1.0,
+  "constraints": {"max_n": 10000, "max_len": 100},
+  "num_test_cases": 80
+}

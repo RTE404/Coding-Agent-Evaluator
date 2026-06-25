@@ -1,0 +1,14 @@
+{
+  "id": "two_sum",
+  "title": "Two Sum",
+  "topic": "arrays",
+  "subtopic": "hashing",
+  "difficulty": "Easy",
+  "tags": ["array", "hash-table"],
+  "function_signature": "solve(nums: list[int], target: int) -> list[int]",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(n)",
+  "weight": 1.0,
+  "constraints": {"max_n": 10000, "value_range": [-1000000, 1000000]},
+  "num_test_cases": 100
+}

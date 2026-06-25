@@ -1,0 +1,14 @@
+{
+  "id": "move_zeroes",
+  "title": "Move Zeroes",
+  "topic": "arrays",
+  "subtopic": "two-pointers",
+  "difficulty": "Easy",
+  "tags": ["array", "two-pointers"],
+  "function_signature": "solve(nums: list[int]) -> list[int]",
+  "optimal_time": "O(n)",
+  "optimal_space": "O(1)",
+  "weight": 1.0,
+  "constraints": {"max_n": 100000},
+  "num_test_cases": 100
+}

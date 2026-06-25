@@ -1,9 +1,7 @@
 def solve(nums, target):
-    # Buggy solution, fails if correct sum is at the end
-    num_map = {}
-    for i in range(len(nums) - 1): # BUG: Doesn't check last element
-        diff = target - nums[i]
-        if diff in num_map:
-            return sorted([num_map[diff], i])
-        num_map[nums[i]] = i
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if nums[i] + nums[j] == target:
+                return sorted([i, j])
     return []
